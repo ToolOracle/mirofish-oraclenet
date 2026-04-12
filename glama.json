@@ -1,0 +1,12 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["feedoracle"],
+  "name": "MiroFish OracleNet Seeds",
+  "description": "102 MCP servers (860+ tools) feeding live compliance, blockchain, macro, and business data into MiroFish swarm intelligence simulations. OracleNet mesh routing, ECDSA-signed evidence, Claude Managed Agents ready.",
+  "tags": ["mirofish", "oraclenet", "compliance", "mica", "stablecoin", "defi", "prediction", "swarm-intelligence", "multi-agent", "mcp", "managed-agents"],
+  "homepage": "https://feedoracle.io",
+  "remote": {
+    "url": "https://feedoracle.io/mcp/",
+    "transport": "http"
+  }
+}
