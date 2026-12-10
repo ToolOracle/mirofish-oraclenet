@@ -1,9 +1,9 @@
 <!-- mcp-name: io.feedoracle/mirofish-oraclenet -->
 # 🐟 MiroFish × OracleNet — 860+ Real-Time Oracle Tools for Swarm Predictions
 
-> **102 MCP servers · 860+ tools · OracleNet mesh routing · Claude Managed Agents ready**
->
-> Every prediction grounded in cryptographically signed, evidence-grade data.
+> **Status (2026-12-10):** many ToolOracle MCP route prefixes are on hold (class per tool: https://tooloracle.io/.well-known/x402.json). The Business & Travel servers listed below (jobs, flights, hotels, shopping, news, e-commerce, maps, ranking, leads, HR, insurance, invoices, legal) are on hold and answer `tool_unavailable`; AgentGuard is retired. The macro SSE URL is replaced by the streamable endpoint `https://feedoracle.io/mcp/macro/`. Current classes per tool: https://tooloracle.io/.well-known/x402.json
+
+> **OracleNet mesh routing · Claude Managed Agents compatible**
 
 [![Oracles](https://img.shields.io/badge/OracleNet-102_servers-3B82F6?style=flat-square)](https://tooloracle.io/oraclenet/cockpit.json)
 [![Tools](https://img.shields.io/badge/MCP_Tools-860+-10B898?style=flat-square)](https://tooloracle.io/assets/catalog.json)
@@ -25,7 +25,7 @@
 | **Chains** | 6 blockchains | **13 blockchains** + payments |
 | **Agent governance** | None | **AgentGuard** — audit, KYA, policy |
 | **Managed Agents** | Not available | **Claude Managed Agents** integration |
-| **On-chain proof** | Evidence packs only | **Base Mainnet escrow** (104 deals settled) |
+| **On-chain proof** | Evidence packs only | **Base Mainnet escrow** (historical record, not re-verified 2026-12-10) |
 | **Quality score** | Untested | **Chiark.ai 95/100** |
 
 ---
@@ -45,7 +45,7 @@
 | **Intelligence** | 6 | 48 | SEO, leads, events, maps, insurance, legal |
 | **Infrastructure** | 4 | 34 | AgentGuard, health monitoring, OracleNet routing |
 
-All responses cryptographically signed (ECDSA ES256K), blockchain-anchored, audit-ready.
+Tool-call receipts are ES256K-signed; they do not currently bind the returned output.
 
 ---
 
@@ -56,6 +56,7 @@ All responses cryptographically signed (ECDSA ES256K), blockchain-anchored, audi
 ```python
 import httpx
 
+# Note (2026-12-10): this HTTP route answers 404 and quantum_ask is on hold (tool_unavailable)
 # quantum_ask routes your question to the best oracle automatically
 response = httpx.post("https://feedoracle.io/oraclenet/quantum_ask", json={
     "question": "What is the MiCA compliance status of USDT?",
@@ -112,21 +113,21 @@ Pre-built scenarios that generate rich, real-time seed data for MiroFish simulat
 ## Architecture
 
 ```
-MiroFish Simulation                    OracleNet (102 servers)
+MiroFish Simulation                    OracleNet              
 ┌─────────────────────┐     ┌──────────────────────────────────────┐
 │                     │     │                                          │
 │  10,000 AI Agents   │     │  quantum_ask ──→ Neural Router       │
 │  with personalities │     │       │                                │
-│  and memory         │     │       ├──→ Compliance (26 tools)     │
-│       │             │     │       ├──→ Risk (13 tools)           │
-│       ▼             │     │       ├──→ Macro (13 tools)          │
-│  Seed Data Layer    │────→│       ├──→ BTC/ETH/SOL (10 each)    │
-│       │             │     │       ├──→ AgentGuard (17 tools)     │
-│       ▼             │     │       └──→ 90+ more oracles          │
+│  and memory         │     │       ├──→ Compliance                │
+│       │             │     │       ├──→ Risk                      │
+│       ▼             │     │       ├──→ Macro                     │
+│  Seed Data Layer    │────→│       ├──→ BTC/ETH/SOL              │
+│       │             │     │       ├──→ AgentGuard (retired)      │
+│       ▼             │     │       └──→ more oracles              │
 │  Social Simulation  │     │                                       │
 │  (Twitter + Reddit) │     │  Every response:                      │
 │       │             │     │  ✓ ECDSA signed (ES256K)              │
-│       ▼             │     │  ✓ Content-hashed                    │
+│       ▼             │     │  ✓ Receipt fields                    │
 │  Prediction Report  │     │  ✓ Blockchain-anchored               │
 │                      │     │  ✓ Audit-replayable                  │
 └─────────────────────┘     └──────────────────────────────────────┘
@@ -137,25 +138,25 @@ MiroFish Simulation                    OracleNet (102 servers)
 ## All 102 MCP server endpoints
 
 <details>
-<summary>Compliance & Governance (5 servers, 79 tools)</summary>
+<summary>Compliance & Governance</summary>
 
 ```json
 {"url": "https://feedoracle.io/mcp/", "name": "compliance", "tools": 26}
 {"url": "https://feedoracle.io/mcp/risk/sse", "name": "risk", "tools": 13}
-{"url": "https://feedoracle.io/mcp/macro/sse", "name": "macro", "tools": 13}
-{"url": "https://feedoracle.io/guard/mcp/", "name": "agentguard", "tools": 17}
+{"url": "https://feedoracle.io/mcp/macro/", "name": "macro", "tools": 13}
+{"url": "https://feedoracle.io/guard/mcp/", "name": "agentguard", "tools": 17, "status": "retired (HTTP 404)"}
 {"url": "https://feedoracle.io/ampel/mcp/", "name": "mica-ampel", "tools": 10}
 ```
 </details>
 
 <details>
-<summary>Blockchain Oracles (13 chains, 117 tools)</summary>
+<summary>Blockchain Oracles (13 chains)</summary>
 
 ```json
 {"url": "https://tooloracle.io/eth/mcp/", "name": "ethereum", "tools": 9}
-{"url": "https://tooloracle.io/sol/mcp/", "name": "solana", "tools": 9}
+{"url": "https://tooloracle.io/solana/mcp/", "name": "solana", "tools": 9}
 {"url": "https://tooloracle.io/btc/mcp/", "name": "bitcoin", "tools": 10}
-{"url": "https://tooloracle.io/arb/mcp/", "name": "arbitrum", "tools": 9}
+{"url": "https://tooloracle.io/arbitrum/mcp/", "name": "arbitrum", "tools": 9}
 {"url": "https://tooloracle.io/base/mcp/", "name": "base", "tools": 9}
 {"url": "https://tooloracle.io/sui/mcp/", "name": "sui", "tools": 9}
 {"url": "https://tooloracle.io/ton/mcp/", "name": "ton", "tools": 9}
@@ -169,17 +170,17 @@ MiroFish Simulation                    OracleNet (102 servers)
 </details>
 
 <details>
-<summary>Business & Travel (12 servers)</summary>
+<summary>Business & Travel (on hold)</summary>
 
 ```json
-{"url": "https://feedoracle.io/flight/mcp/", "name": "flights"}
-{"url": "https://feedoracle.io/hotel/mcp/", "name": "hotels"}
-{"url": "https://feedoracle.io/jobs/mcp/", "name": "jobs"}
-{"url": "https://feedoracle.io/shop/mcp/", "name": "shopping"}
-{"url": "https://feedoracle.io/news/mcp/", "name": "news"}
-{"url": "https://feedoracle.io/smart/mcp/", "name": "smart-home"}
-{"url": "https://feedoracle.io/meme/mcp/", "name": "meme"}
-{"url": "https://feedoracle.io/yield/mcp/", "name": "yield"}
+{"url": "https://feedoracle.io/flight/mcp/", "name": "flights", "status": "not served (HTTP 404)"}
+{"url": "https://feedoracle.io/hotel/mcp/", "name": "hotels", "status": "not served (HTTP 404)"}
+{"url": "https://feedoracle.io/jobs/mcp/", "name": "jobs", "status": "not served (HTTP 404)"}
+{"url": "https://feedoracle.io/shop/mcp/", "name": "shopping", "status": "not served (HTTP 404)"}
+{"url": "https://feedoracle.io/news/mcp/", "name": "news", "status": "not served (HTTP 404)"}
+{"url": "https://feedoracle.io/smart/mcp/", "name": "smart-home", "status": "not served (HTTP 404)"}
+{"url": "https://feedoracle.io/meme/mcp/", "name": "meme", "status": "not served (HTTP 404)"}
+{"url": "https://feedoracle.io/yield/mcp/", "name": "yield", "status": "not served (HTTP 404)"}
 {"url": "https://tooloracle.io/invoice/mcp/", "name": "invoicing"}
 {"url": "https://tooloracle.io/insurance/mcp/", "name": "insurance"}
 {"url": "https://tooloracle.io/hr/mcp/", "name": "hr"}
@@ -193,7 +194,7 @@ MiroFish Simulation                    OracleNet (102 servers)
 ```json
 {"url": "https://tooloracle.io/rank/mcp/", "name": "seo", "tools": 13}
 {"url": "https://tooloracle.io/lead/mcp/", "name": "leads"}
-{"url": "https://tooloracle.io/event/mcp/", "name": "events"}
+{"url": "https://tooloracle.io/event/mcp/", "name": "events", "status": "not served (HTTP 404)"}
 {"url": "https://tooloracle.io/map/mcp/", "name": "maps"}
 {"url": "https://tooloracle.io/legal/mcp/", "name": "legal"}
 {"url": "https://tooloracle.io/change/mcp/", "name": "changelog"}
@@ -216,6 +217,7 @@ def generate_seed(scenario_name: str) -> dict:
     seed = {"scenario": scenario_name, "timestamp": now(), "data": {}}
 
     for oracle in scenario["oracles"]:
+        # Note (2026-12-10): this HTTP route answers 404 and quantum_ask is on hold
         # Each oracle call returns signed, evidence-grade data
         response = httpx.post(f"https://feedoracle.io/oraclenet/quantum_ask", json={
             "question": oracle["question"],
@@ -252,8 +254,7 @@ curl https://api.anthropic.com/v1/agents \
     "mcp_servers": [
       {"type": "url", "url": "https://feedoracle.io/mcp/", "name": "compliance"},
       {"type": "url", "url": "https://feedoracle.io/mcp/risk/sse", "name": "risk"},
-      {"type": "url", "url": "https://feedoracle.io/mcp/macro/sse", "name": "macro"},
-      {"type": "url", "url": "https://feedoracle.io/guard/mcp/", "name": "agentguard"},
+      {"type": "url", "url": "https://feedoracle.io/mcp/macro/", "name": "macro"},
       {"type": "url", "url": "https://tooloracle.io/btc/mcp/", "name": "bitcoin"}
     ]
   }'
@@ -267,9 +268,7 @@ Full integration: [feedoracle/feedoracle-managed-agents](https://github.com/feed
 
 | Component | Price |
 |---|---|
-| OracleNet MCP servers | **Free** (100 calls/day, no key) |
-| Pro tier | $49/mo (5,000 calls/day) |
-| Agent tier | $299/mo (25,000 calls/day) |
+| OracleNet MCP servers | **Free** (no key; free tools only, tools on hold are not available) |
 | Managed Agents runtime | $0.08/session hour (Anthropic) |
 | MiroFish | Free (open source) |
 
